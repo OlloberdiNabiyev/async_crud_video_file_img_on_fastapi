@@ -93,7 +93,7 @@ async def add_news(news: NewsCreate, db: AsyncSession, image: UploadFile = None,
 
     if file:
         file_path = Path(MEDIA_DIR) / f'news_{db_news.id}_file.{file_extension}'
-        with video_path.open('wb') as file_buffer:
+        with file_path.open('wb') as file_buffer:
             shutil.copyfileobj(file.file, file_buffer)
         db_news.file = str(file_path)
     
